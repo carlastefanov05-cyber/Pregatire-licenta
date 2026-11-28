@@ -1,0 +1,46 @@
+seqkit locate -P \
+  -p ACGTTGCACTGATCGTACGA \
+  -m 0 test.fasta
+
+seqID   patternName     pattern strand  start   end     matched
+original        ACGTTGCACTGATCGTACGA    ACGTTGCACTGATCGTACGA    +       1       20      ACGTTGCACTGATCGTACGA
+
+seqkit locate -P \
+  -p ACGTTGCACTGATCGTACGA \
+  -m 1 test.fasta
+
+seqID   patternName     pattern strand  start   end     matched
+original        ACGTTGCACTGATCGTACGA    ACGTTGCACTGATCGTACGA    +       1       20      ACGTTGCACTGATCGTACGA
+mutatie_1       ACGTTGCACTGATCGTACGA    ACGTTGCACTGATCGTACGA    +       1       20      ACGTTGCACTGATCGTACGT
+
+seqkit locate -P \
+  -p ACGTTGCACTGATCGTACGA \
+  -m 2 test.fasta
+
+seqID   patternName     pattern strand  start   end     matched
+original        ACGTTGCACTGATCGTACGA    ACGTTGCACTGATCGTACGA    +       1       20      ACGTTGCACTGATCGTACGA
+mutatie_1       ACGTTGCACTGATCGTACGA    ACGTTGCACTGATCGTACGA    +       1       20      ACGTTGCACTGATCGTACGT
+mutatie_2       ACGTTGCACTGATCGTACGA    ACGTTGCACTGATCGTACGA    +       1       20      ACGTTGCACTGATCGTACCC
+
+Am adăugat la fișierul test.fasta
+>insertie_1
+ACGTTGCCACTGATCGTACGA
+
+seqkit locate -P   -p ACGTTGCACTGATCGTACGA   -m 0 test.fasta
+seqID   patternName     pattern strand  start   end     matched
+original        ACGTTGCACTGATCGTACGA    ACGTTGCACTGATCGTACGA    +       1       20      ACGTTGCACTGATCGTACGA
+
+seqkit locate -P   -p ACGTTGCACTGATCGTACGA   -m 1 test.fasta
+
+seqID   patternName     pattern strand  start   end     matched
+original        ACGTTGCACTGATCGTACGA    ACGTTGCACTGATCGTACGA    +       1       20      ACGTTGCACTGATCGTACGA
+mutatie_1       ACGTTGCACTGATCGTACGA    ACGTTGCACTGATCGTACGA    +       1       20      ACGTTGCACTGATCGTACGT
+
+seqkit locate -P   -p ACGTTGCACTGATCGTACGA   -m 2 test.fasta
+
+seqID   patternName     pattern strand  start   end     matched
+original        ACGTTGCACTGATCGTACGA    ACGTTGCACTGATCGTACGA    +       1       20      ACGTTGCACTGATCGTACGA
+mutatie_1       ACGTTGCACTGATCGTACGA    ACGTTGCACTGATCGTACGA    +       1       20      ACGTTGCACTGATCGTACGT
+mutatie_2       ACGTTGCACTGATCGTACGA    ACGTTGCACTGATCGTACGA    +       1       20      ACGTTGCACTGATCGTACCC
+
+Algoritmii care permit doar subsituții calculează o distanță mai lungă între șirurile de caractere atunci când are loc o inserție sau ștergere, deci numărul de mutații calculat va fi mai mare. Un algoritm care permite inserții și ștergeri va calcula un singur pas atunci când acestea au loc. 
